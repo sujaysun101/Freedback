@@ -1,0 +1,135 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #000;
+  color: #e5e5e5;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Minimal dark gradient backdrop with subtle vignette */
+.starfield {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255,255,255,0.06), transparent 60%),
+    radial-gradient(circle at 10% 90%, rgba(255,255,255,0.04), transparent 70%),
+    #000;
+  overflow: hidden;
+}
+
+/* Moving star particles */
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: #fff;
+  border-radius: 50%;
+  opacity: 0.8;
+  animation: drift linear infinite, flicker 4s ease-in-out infinite;
+}
+
+@keyframes drift {
+  0% { transform: translate3d(0,0,0); opacity: 0; }
+  5% { opacity: .8; }
+  95% { opacity: .8; }
+  100% { transform: translate3d(-800px, 400px, 0); opacity: 0; }
+}
+
+@keyframes flicker {
+  0%, 100% { filter: brightness(0.7); }
+  50% { filter: brightness(1); }
+  70% { filter: brightness(0.5); }
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.05);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-hover:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+/* Neutral accent gradient (monochrome) */
+.gradient-text {
+  background: linear-gradient(90deg, #fff, #b5b5b5 50%, #fff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Button / badge accent: subtle dark gradient */
+.cosmic-gradient {
+  background: linear-gradient(135deg, #1e1e1e 0%, #2a2a2a 60%, #3a3a3a 100%);
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.06), 0 2px 6px -2px rgba(0,0,0,0.6);
+}
+
+.section-fade {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.6s ease-out;
+}
+
+.section-fade.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.floating {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.glow {
+  box-shadow: 0 0 24px -6px rgba(255,255,255,0.15);
+}
+
+.skill-badge {
+  transition: all 0.3s ease;
+}
+
+.skill-badge:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 22px -6px rgba(255,255,255,0.25);
+}
+
+/* Hero Background Animation */
+/* Remove colorful hero blobs for cleaner aesthetic */
+.hero-bg-pattern { background: none; }
+
+.animate-delay-2s {
+  animation-delay: 2s;
+}
+
+.animate-delay-4s {
+  animation-delay: 4s;
+}
+
+/* Border gradient utility */
+/* Subtle border accent */
+.border-gradient {
+  border-image: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent) 1;
+}
